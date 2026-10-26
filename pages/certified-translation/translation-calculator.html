@@ -1150,7 +1150,6 @@
                         <div class="tier-feature"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg> Everything in Rush</div>
                         <div class="tier-feature"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg> Same-day start</div>
                         <div class="tier-feature"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg> Direct translator access</div>
-                        <div class="tier-feature"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg> Notarization add-on</div>
                     </div>
                 </div>
             </div>
@@ -1158,13 +1157,6 @@
             <!-- Add-ons -->
             <div class="addons">
                 <div class="addons-title">Optional Add-ons</div>
-                <div class="addon-row" id="addonNotarization" onclick="toggleAddon('notarization')">
-                    <div class="addon-check">
-                        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6l2.5 2.5 4.5-5"/></svg>
-                    </div>
-                    <span class="addon-label">Notarization — $20 per document</span>
-                    <span class="addon-price" id="notarizationPrice">$0.00</span>
-                </div>
                 <div class="addon-row" id="addonHardCopy" onclick="toggleAddon('hardcopy')">
                     <div class="addon-check">
                         <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6l2.5 2.5 4.5-5"/></svg>
@@ -1221,10 +1213,6 @@
                 <div class="summary-row">
                     <span class="label">Translation subtotal</span>
                     <span class="value" id="summarySubtotal">—</span>
-                </div>
-                <div class="summary-row" id="summaryNotarizationRow" style="display:none;">
-                    <span class="label">Notarization</span>
-                    <span class="value" id="summaryNotarization">—</span>
                 </div>
                 <div class="summary-row" id="summaryHardCopyRow" style="display:none;">
                     <span class="label">Hard copy mailing</span>
@@ -1517,10 +1505,7 @@ function toggleAddon(type) {
     updateAddonPrices();
 }
 
-function updateAddonPrices() {
-    const notarizationTotal = CONFIG.notarizationPerDoc * files.length;
-    document.getElementById('notarizationPrice').textContent = '$' + notarizationTotal.toFixed(2);
-}
+function updateAddonPrices() {}
 
 // ──────────────────────────────────────────
 // NAVIGATION (4 steps)
@@ -1557,9 +1542,8 @@ function buildSummary() {
     const pages = getTotalPages();
     const rate = CONFIG.prices[selectedTier];
     const subtotal = pages * rate;
-    const notarization = addons.notarization ? CONFIG.notarizationPerDoc * files.length : 0;
     const hardcopy = addons.hardcopy ? CONFIG.hardCopyFlat : 0;
-    const total = subtotal + notarization + hardcopy;
+    const total = subtotal + hardcopy;
 
     const tierNames = { standard: 'Standard (3–5 days)', rush: 'Rush (1–2 days)', urgent: 'Urgent (24 hrs)' };
 
@@ -1572,14 +1556,6 @@ function buildSummary() {
     document.getElementById('summaryRate').textContent = '$' + rate.toFixed(2);
     document.getElementById('summarySubtotal').textContent = '$' + subtotal.toFixed(2);
 
-    const notRow = document.getElementById('summaryNotarizationRow');
-    if (addons.notarization) {
-        notRow.style.display = 'flex';
-        document.getElementById('summaryNotarization').textContent = '$' + notarization.toFixed(2);
-    } else {
-        notRow.style.display = 'none';
-    }
-
     document.getElementById('summaryHardCopyRow').style.display = addons.hardcopy ? 'flex' : 'none';
     document.getElementById('summaryTotal').textContent = '$' + total.toFixed(2);
 }
@@ -1588,9 +1564,8 @@ function getTotal() {
     const pages = getTotalPages();
     const rate = CONFIG.prices[selectedTier];
     const subtotal = pages * rate;
-    const notarization = addons.notarization ? CONFIG.notarizationPerDoc * files.length : 0;
     const hardcopy = addons.hardcopy ? CONFIG.hardCopyFlat : 0;
-    return subtotal + notarization + hardcopy;
+    return subtotal + hardcopy;
 }
 
 // ──────────────────────────────────────────

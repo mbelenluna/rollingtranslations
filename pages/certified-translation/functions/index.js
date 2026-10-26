@@ -88,11 +88,9 @@ exports.uploadTranslationFile = onRequest(
       const file = bucket.file(filePath);
       await file.save(fileData.buffer, {
         metadata: {contentType: 'application/pdf'},
+        public: true,
       });
-      const [url] = await file.getSignedUrl({
-        action: 'read',
-        expires: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 days
-      });
+      const url = `https://storage.googleapis.com/${bucket.name}/${filePath}`;
       res.status(200).json({url, name: safeName});
     } catch (err) {
       console.error('uploadTranslationFile error:', err);
@@ -261,6 +259,9 @@ exports.stripeWebhook = onRequest(
     const Stripe = require('stripe');
     const stripe = new Stripe(stripeSecret.value());
     const rawBody = req.rawBody || (req.body ? JSON.stringify(req.body) : '');
+    console.log('rawBody type:', typeof rawBody, 'isBuffer:', Buffer.isBuffer(rawBody), 'length:', rawBody?.length, 'hasRawBody:', !!req.rawBody);
+    console.log('secret length:', secret?.length, 'secret prefix:', secret?.substring(0, 12));
+    console.log('sig header:', req.headers['stripe-signature']?.substring(0, 40));
 
     let event;
     try {
