@@ -982,6 +982,31 @@ a:hover {
     color: var(--white);
 }
 
+.rt-subtitles-promo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+}
+
+.rt-subtitles-promo > div {
+    flex: 1 1 24rem;
+}
+
+.rt-subtitles-promo h2 {
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    margin: 0 0 0.5rem;
+}
+
+.rt-subtitles-promo p,
+.rt-subtitles-promo .contact-button {
+    margin: 0;
+}
+
 @media (max-width: 992px) {
     .rt-services__grid {
         grid-template-columns: 1fr;
@@ -2027,7 +2052,7 @@ body .fixed-header #menu-items .contact-menu-item a {
 }
 
 /* Mobile nav overrides */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
     .rt-nav__hamburger {
         display: inline-flex;
     }
@@ -2450,6 +2475,12 @@ footer {
     color: var(--gray-300);
     line-height: 1.7;
     font-size: 0.95rem;
+}
+
+.audiovisual-contact {
+    display: inline-block;
+    margin: 0.5rem;
+    text-decoration: underline;
 }
 
 .image-container {
@@ -3215,7 +3246,8 @@ footer {
 .rt-nav__list li.has-dropdown {
     position: relative;
 }
-.rt-nav__list li.has-dropdown:hover .rt-nav__dropdown {
+.rt-nav__list li.has-dropdown:hover .rt-nav__dropdown,
+.rt-nav__list li.has-dropdown:focus-within .rt-nav__dropdown {
     opacity: 1;
     visibility: visible;
 }
@@ -3446,7 +3478,7 @@ footer {
 }
 
 /* Show hamburger on mobile */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
     .rt-nav__list {
         display: none !important;
     }
@@ -3485,6 +3517,14 @@ footer {
     .rt-nav__right {
         flex-shrink: 0;
         gap: 8px;
+    }
+}
+
+/* Hide Log in / Register from desktop nav — they're in the mobile drawer */
+@media (min-width: 1101px) {
+    #nav-login-li,
+    #nav-register-li {
+        display: none;
     }
 }
 
@@ -3978,7 +4018,8 @@ button,
     border-color: rgba(37, 99, 235, 0.15);
 }
 
-[data-theme="light"] .rt-card h3 {
+[data-theme="light"] .rt-card h3,
+[data-theme="light"] .rt-subtitles-promo h2 {
     color: #0f172a;
 }
 

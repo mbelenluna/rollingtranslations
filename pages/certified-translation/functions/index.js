@@ -181,6 +181,7 @@ exports.createCheckoutSession = onRequest(
       }
 
       const metadata = {
+        app: 'rolling-translations-certified',
         contactEmail: (contact && contact.email) || '',
         contactName: contact ? `${contact.firstName || ''} ${contact.lastName || ''}`.trim() : '',
         contactPhone: (contact && contact.phone) || '',
@@ -259,9 +260,6 @@ exports.stripeWebhook = onRequest(
     const Stripe = require('stripe');
     const stripe = new Stripe(stripeSecret.value());
     const rawBody = req.rawBody || (req.body ? JSON.stringify(req.body) : '');
-    console.log('rawBody type:', typeof rawBody, 'isBuffer:', Buffer.isBuffer(rawBody), 'length:', rawBody?.length, 'hasRawBody:', !!req.rawBody);
-    console.log('secret length:', secret?.length, 'secret prefix:', secret?.substring(0, 12));
-    console.log('sig header:', req.headers['stripe-signature']?.substring(0, 40));
 
     let event;
     try {
@@ -274,6 +272,13 @@ exports.stripeWebhook = onRequest(
 
     if (event.type === 'checkout.session.completed') {
       const session = event.data.object;
+      const isOurs = session.metadata?.app === 'rolling-translations-certified' ||
+        !!session.metadata?.contactEmail;
+      if (!isOurs) {
+        console.log('stripeWebhook: ignored — not our payment', session.id);
+        res.status(200).json({received: true});
+        return;
+      }
       let orderId = session.metadata?.orderId;
       const amountTotal = typeof session.amount_total === 'number' ? session.amount_total / 100 : null;
 

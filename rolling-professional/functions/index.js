@@ -292,6 +292,7 @@ exports.createCheckoutSession = onRequest(
           }
         },
         metadata: {
+          app: 'rolling-translations-pro',
           requestId,
           totalWords: String(wordsServer),
           pairs: JSON.stringify(arrPairs)
@@ -493,6 +494,11 @@ exports.stripeWebhook = onRequest(
           email: session.customer_details?.email || null,
           requestId: session.metadata?.requestId || null
         });
+        const isOurs = session.metadata?.app === 'rolling-translations-pro' || !!session.metadata?.requestId;
+        if (!isOurs) {
+          logger.info("stripeWebhook: ignored — not our payment", { sessionId: session.id });
+          return res.json({ received: true });
+        }
         await sendConfirmation(session, event.id);
       } else {
         logger.info("stripeWebhook:ignored event", { type: event.type });
