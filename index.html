@@ -42,7 +42,9 @@
     {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
+        "@id": "https://rolling-translations.com/#organization",
         "name": "Rolling Translations",
+        "legalName": "Rolling Translations LLC",
         "description": "Professional certified translation services in 160+ languages. Document translation, legal, medical, and business translations. Orlando, Los Angeles & nationwide.",
         "url": "https://rolling-translations.com",
         "logo": "https://rolling-translations.com/images/logo.png",
@@ -53,7 +55,19 @@
             {"@type": "Country", "name": "United States"}
         ],
         "priceRange": "$$",
-        "sameAs": ["https://www.linkedin.com/company/rolling-translations/", "https://www.instagram.com/rollingtranslations", "https://www.facebook.com/rollingtranslations"]
+        "sameAs": ["https://www.linkedin.com/company/rolling-translations/", "https://www.instagram.com/rollingtranslations", "https://www.facebook.com/rollingtranslations"],
+        "makesOffer": {
+            "@type": "Offer",
+            "url": "https://subtitles.rolling-translations.com/pricing",
+            "itemOffered": {
+                "@type": "WebApplication",
+                "@id": "https://subtitles.rolling-translations.com/#app",
+                "name": "Rolling Subtitles",
+                "url": "https://subtitles.rolling-translations.com/",
+                "applicationCategory": "MultimediaApplication",
+                "description": "AI subtitles and translations for video, following professional subtitle rules, with optional review by professional linguists."
+            }
+        }
     }
     </script>
     <style>
