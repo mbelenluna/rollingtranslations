@@ -14,7 +14,7 @@ fetch('articles.json')
     
       // Create anchor element for title
       const titleLinkElement = document.createElement('a');
-      titleLinkElement.href = `article.html?slug=${article.slug}`;
+      titleLinkElement.href = `blog/${article.slug}.html`;
       titleLinkElement.textContent = article.title;
     
       // Wrap titleLinkElement inside an h2 element
@@ -33,7 +33,7 @@ fetch('articles.json')
     
       const readMoreLink = document.createElement('a');
       readMoreLink.textContent = 'Read more';
-      readMoreLink.href = `article.html?slug=${article.slug}`;
+      readMoreLink.href = `blog/${article.slug}.html`;
     
       articleCard.appendChild(imageElement);
       articleCard.appendChild(contentElement);

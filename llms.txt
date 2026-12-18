@@ -1,0 +1,33 @@
+# Rolling Translations
+
+> Rolling Translations LLC is a US translation and language services company offering certified translations in 160+ languages (from $24.95/page), professional document translation with instant online quotes, phone interpreting, subtitles, and AI data services. Registered in Wyoming, California, Colorado and Florida.
+
+Certified translations are accepted by US government agencies (including USCIS), universities and businesses. Each includes a certificate of accuracy at no extra cost; notarization is available for a small additional fee. Typical turnaround for certified documents is 12 hours.
+
+## Services
+- [Certified Translation](https://rolling-translations.com/pages/services/certified-translation.html): Birth, marriage and death certificates, diplomas, transcripts and other official documents.
+- [Legal Translation](https://rolling-translations.com/pages/services/legal-translation.html): Contracts, court documents and legal filings.
+- [Medical Translation](https://rolling-translations.com/pages/services/medical-translation.html): Medical records, patient materials, clinical documentation.
+- [Immigration Translations](https://rolling-translations.com/pages/services/immigration-translations.html): Documents for USCIS and other immigration filings.
+- [Phone Interpreting](https://rolling-translations.com/pages/services/phone-interpreting.html): On-demand and scheduled interpretation.
+- [AI Data Services](https://rolling-translations.com/pages/services/ai-data-services.html): Multilingual data annotation, evaluation and localization for AI teams.
+- [All services](https://rolling-translations.com/pages/services.html)
+
+## Get a quote or order
+- [Instant Quote (professional translation)](https://rolling-translations.com/rolling-professional/professional.html): Upload a document and get a price per language pair, with options for subject matter, rush delivery and certification.
+
+## Related products
+- [Rolling Subtitles](https://subtitles.rolling-translations.com/): AI-generated subtitles (SRT, WebVTT) for videos in the spoken language or translated, with optional human review.
+
+## Blog
+- [Blog index](https://rolling-translations.com/pages/blog.html)
+- [Can certified translations be obtained online?](https://rolling-translations.com/pages/blog/can-certified-translations-be-obtained-online.html)
+- [How can I translate my website? A guide to website localization](https://rolling-translations.com/pages/blog/how-can-i-translate-my-website-a-guide-to-website-localization.html)
+- [How can I translate my e-book effectively?](https://rolling-translations.com/pages/blog/how-can-i-translate-my-ebook-effectively.html)
+- [Language access laws for healthcare and public services](https://rolling-translations.com/pages/blog/language-access-laws-you-should-know-if-you-work-in-healthcare-or-public-services.html)
+- [Why AI alone fails in healthcare localization](https://rolling-translations.com/pages/blog/why-ai-alone-fails-in-healthcare-localization.html)
+
+## Company
+- [About](https://rolling-translations.com/pages/about.html)
+- Email: info@rolling-translations.com
+- Offices: Orlando FL, Sheridan WY, Los Angeles CA, Greenwood Village CO
